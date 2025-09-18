@@ -7,6 +7,8 @@ import Signup3 from "./pages/Signup3";
 import HomePage from "./pages/HomePage";
 import Login from "./pages/Login";
 import ForgetPassword from "./pages/ForgetPassword";
+import EventsPage from "./pages/EventsPage";
+import NetworkPage from "./pages/NetworkPage";
 
 function App() {
   return (
@@ -17,6 +19,8 @@ function App() {
       <Route path="/signup1" element={<Signup1 />} />
       <Route path="/signup2" element={<Signup2 />} />
       <Route path="/signup3" element={<Signup3 />} />
+      <Route path="/events" element={<EventsPage />} />
+      <Route path="/network" element={<NetworkPage />} />
     </Routes>
   );
 }

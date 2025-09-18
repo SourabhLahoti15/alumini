@@ -19,23 +19,42 @@ function Signup3() {
     e.target.setCustomValidity("");
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    const experienceInput = e.currentTarget.elements.namedItem("experience") as HTMLInputElement;
+    const experienceInput = e.currentTarget.elements.namedItem(
+      "experience"
+    ) as HTMLInputElement;
 
-    if (!careerData.experience || isNaN(Number(careerData.experience)) || Number(careerData.experience) < 0) {
-      experienceInput.setCustomValidity("Please enter a valid experience in years.");
+    if (
+      !careerData.experience ||
+      isNaN(Number(careerData.experience)) ||
+      Number(careerData.experience) < 0
+    ) {
+      experienceInput.setCustomValidity(
+        "Please enter a valid experience in years."
+      );
       experienceInput.reportValidity();
       return;
     }
+    const finalData = { ...prevData, ...careerData };
+    try {
+      const res = await fetch("http://localhost:8080/api/auth/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(finalData),
+      });
 
-    // Here you would normally send all data to backend
-    console.log("Final Signup Data:", { ...prevData, ...careerData });
-
-    // For now, just alert and navigate or reset
-    alert("Signup completed successfully!");
-    navigate("/"); // Or wherever you want to go next
+      if (res.ok) {
+        alert("Signup completed successfully!");
+        navigate("/");
+      } else {
+        alert("Signup failed");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Something went wrong");
+    }
   };
 
   return (
